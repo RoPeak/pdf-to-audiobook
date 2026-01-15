@@ -1,0 +1,9 @@
+tkinter
+PyPDF2>=3.0.0
+pyttsx3>=2.90
+pdfplumber>=0.9.0
+
+# Optional dependencies for enhanced functionality
+# pygame>=2.0.0        # For audio playback
+# gTTS>=2.3.0          # Alternative TTS engine (requires internet)
+# pydub>=0.25.0        # Audio manipulation

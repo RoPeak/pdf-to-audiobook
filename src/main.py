@@ -1,58 +1,46 @@
-# Imports
-from tts import tts_engine
-from log import logger
-from txtHandler import txtHandler
+import tkinter as tk
+from tkinter import filedialog
+from log import Logger
 
-# Global Variables
-engine = None
-logFile = None
-dataHandler = None
 
-def program_init():
-    global engine, logFile
+def setup_GUI():
     try:
-        logFile = logger()
-    except:
-        print("Error initialising log file")
-        return
-    try:
-        engine = tts_engine()
-        logFile.log("TTS engine initialised")
-    except:
-        logFile.log("Error initialising TTS engine")
-        return
+        global root
+        root = tk.Tk()
+        root.title("Audiobook Generator")
+        root.geometry("500x500")
+        root.resizable(False, False)
+        open_button = tk.Button(root, text="Open a File", command=select_file)
+        open_button.pack(expand=True)
+        logger.log("GUI initialised")
+    except Exception as e:
+        logger.log("ERROR opening GUI: " + str(e))
 
-def program_close():
-    global engine, logFile
-    try:
-        engine.close()
-        logFile.log("TTS engine closed")
-    except:
-        logFile.log("Error closing TTS engine")
-    
-    try:
-        logFile.close()
-    except:
-        print("Error closing log file")
-        return
 
-def handler_init(mode, file_path):
-    global dataHandler
+def select_file():
+    file_path = filedialog.askopenfilename()
+    print(file_path)
+    file_type = file_path.split('.')[-1]
+    match file_type:
+        case 'pdf':
+            logger.log("PDF file selected")
+        case 'txt':
+            logger.log(".txt file selected")
+        case _:
+            logger.log("Unrecognised file type")
 
-    try:
-        if mode == 0:
-            dataHandler = txtHandler(file_path)
-            logFile.log("Text handler initialised")
-    except:
-        logFile.log("Error initialising data handler")
-        return
 
 def main():
-    program_init()
+    # Initialise logger
+    global logger
+    logger = Logger()
 
-    handler_init(0, "../rsc/Frankenstein.txt")
+    # Initialise GUI
+    setup_GUI()
 
-    program_close()
+    # Start application
+    root.mainloop()
+
 
 if __name__ == "__main__":
     main()

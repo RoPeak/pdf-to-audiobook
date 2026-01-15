@@ -1,8 +1,7 @@
 import datetime
-import os
-import sys
+import os, sys
 
-class logger:
+class Logger:
     def __init__(self):
         try:
             # Create logs directory if it doesn't exist
@@ -12,8 +11,8 @@ class logger:
 
             if not os.path.exists(logs_dir):
                 os.makedirs(logs_dir)
-        except:
-            print("Error creating logs directory")
+        except Exception as e:
+            print("Error creating logs directory: " + str(e))
             sys.exit(1)
 
         try:
@@ -24,8 +23,8 @@ class logger:
             
             # Log the start of the program
             self.log('Logging started')
-        except:
-            print("Error creating log file")
+        except Exception as e:
+            print("Error creating log file: " + str(e))
             sys.exit(1)
         
     def log(self, message):
